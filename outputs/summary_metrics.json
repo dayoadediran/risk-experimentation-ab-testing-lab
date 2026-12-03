@@ -118,7 +118,7 @@
         "rel_lift_pct": 59.45,
         "se_pp": 0.00344,
         "z_stat": 33.51,
-        "p_value": 3.194807477045932e-246
+        "p_value": 3.1948074770313913e-246
       }
     ],
     "cuped": [
@@ -190,7 +190,7 @@
         "testing_method": "OBrien_Fleming_Group_Sequential",
         "looks_per_experiment": 20,
         "target_alpha_pct": 5.0,
-        "empirical_false_positive_rate_pct": 6.29,
+        "empirical_false_positive_rate_pct": 4.86,
         "safe_for_continuous_peeking": "Yes (planned checkpoints)"
       },
       {

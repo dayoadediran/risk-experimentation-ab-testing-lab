@@ -183,9 +183,9 @@ def run_aa_peeking_vs_sequential_audit(
     rng = np.random.default_rng(seed)
     pool_std = float(np.std(y_pool, ddof=1))
     # O'Brien-Fleming boundary scaling: z_k = z_obf / sqrt(info_frac_k)
-    # For K=20 equally spaced looks at two-sided alpha=0.05, Pocock/OBF calibrated c = 2.045
+    # Exact two-sided alpha=0.05 OBF constant for K=20 equally spaced looks is ~2.12
     info_fracs = np.linspace(1.0 / n_looks, 1.0, n_looks)
-    obf_z_bounds = 2.05 / np.sqrt(info_fracs)
+    obf_z_bounds = 2.12 / np.sqrt(info_fracs)
     # mSPRT mixing variance tau^2 tuned to realistic MDE scale (~0.02 * std)^2
     tau_sq = (0.04 * pool_std) ** 2
 

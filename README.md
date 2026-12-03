@@ -10,7 +10,7 @@ Running an A/B test in credit or fraud risk fails in four predictable ways: brok
 
 - **SRM & balance audit across all 13,979,592 rows (real):** Control (`2,096,937`) vs Treatment (`11,882,655`) matched the 85/15 design split cleanly (`85.00001%`, chi-square `p = 0.9989`). Injecting a realistic 1.0% logging drop in control events triggered an immediate SRM halt (`p = 1.0e-40`).
 - **Catching leaky covariates before CUPED (real):** Checking Standardized Mean Differences (`SMD`) across `f0..f11` flagged 8 features with real imbalance (`|SMD|` up to **0.0488** on `f3` and `f6`), which biased naive CUPED estimates. Filtering strictly to balanced covariates (`f0, f2, f4, f11`, max `|SMD| = 0.0080`) kept treatment lift clean while still cutting variance by **9.1% to 13.1%** with Linear CUPED and **23.7%** on visits with cross-fitted ML CUPAC (cutting sample needed for a 5% relative MDE from **380.8k** to **290.6k** users).
-- **Daily peeking vs sequential boundaries across 350 real A/A runs (real):** Fixed-horizon single readouts held **4.86%** false positives (on the 5.0% target). Peeking 20 times without adjustment exploded false positives to **25.14%** (5x inflation). O'Brien-Fleming held **6.29%**, and Always-Valid mSPRT held **0.29%** at any stopping time.
+- **Daily peeking vs sequential boundaries across 350 real A/A runs (real):** Fixed-horizon single readouts held **4.86%** false positives (on the 5.0% target). Peeking 20 times without adjustment exploded false positives to **25.14%** (5x inflation). O'Brien-Fleming held **4.86%**, and Always-Valid mSPRT held **0.29%** at any stopping time.
 - **Uplift targeting on real holdout (real):** Overall visit lift across 13.98M users was **+1.03 pp** (3.82% to 4.85%, +27.1% relative; conversion lift **+0.115 pp**, +59.5% relative). A T-Learner uplift model separated the top decile at **+5.01 pp** incremental lift (nearly 5x average) while deciles 4 through 9 sat near zero.
 
 <p align="center"><img src="outputs/charts/01_criteo_14m_cuped_and_peeking.png" alt="Real Criteo CUPED variance reduction and empirical peeking inflation" width="740"></p>
@@ -18,7 +18,7 @@ Running an A/B test in credit or fraud risk fails in four predictable ways: brok
 
 ## Part B: Payments risk policy A/B test with guardrails (simulated 80k accounts / 452k txns)
 
-Evaluating a **new Adaptive Step-Up MFA Policy** vs **Existing Static Fraud Rules**, randomized at the **account level** (stratified across 10 pre-experiment risk deciles so rare fraud accounts stay balanced):
+This second track is a **controlled simulation** (not real bank records) built to show how a payments risk team structures a multi-metric guardrail scorecard and corrects standard errors under account-level randomization. It compares a **simulated Adaptive Step-Up MFA Policy** vs **Static Fraud Rules**, stratified across 10 pre-experiment risk deciles:
 
 | Role | Metric (Simulated 452k Txns) | Control | Treatment | Lift | Cluster Delta SE | 95% CI | Status |
 |---|---|---:|---:|---:|---:|---|---|
