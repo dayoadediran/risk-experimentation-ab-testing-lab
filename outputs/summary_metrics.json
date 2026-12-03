@@ -1,0 +1,287 @@
+{
+  "payments_risk_ab_simulated": {
+    "n_accounts": 80000,
+    "n_transactions": 451982,
+    "ship_decision": "SHIP",
+    "srm": {
+      "n_control": 40000,
+      "n_treatment": 40000,
+      "expected_treatment_share": 0.5,
+      "observed_treatment_share": 0.5,
+      "chi2_stat": 0.0,
+      "p_value": 1.0,
+      "srm_detected": false,
+      "cuped_account_var_reduction_pct": 2.91
+    },
+    "scorecard": [
+      {
+        "metric_role": "Primary OEC",
+        "metric_name": "Net Margin ($ per 1,000 Txns)",
+        "control_value": 1281.67,
+        "treatment_value": 1570.5,
+        "lift": 288.83,
+        "se_cluster_delta": 59.14,
+        "ci_95_low": 172.92,
+        "ci_95_high": 404.74,
+        "p_value": 0.0,
+        "guardrail_limit": "> $0.00 (p < 0.05)",
+        "status": "PASS (Win)"
+      },
+      {
+        "metric_role": "Guardrail 1",
+        "metric_name": "Legit False-Decline Rate (%)",
+        "control_value": 2.772,
+        "treatment_value": 1.7186,
+        "lift": -1.0534,
+        "se_cluster_delta": 0.0593,
+        "ci_95_low": -1.1697,
+        "ci_95_high": -0.937,
+        "p_value": 0.0,
+        "guardrail_limit": "CI high <= +0.10 pp",
+        "status": "PASS (Improved)"
+      },
+      {
+        "metric_role": "Guardrail 2",
+        "metric_name": "Fraud Chargeback Rate (bps)",
+        "control_value": 63.71,
+        "treatment_value": 47.46,
+        "lift": -16.24,
+        "se_cluster_delta": 4.96,
+        "ci_95_low": -25.97,
+        "ci_95_high": -6.52,
+        "p_value": 0.00106,
+        "guardrail_limit": "CI high <= +2.0 bps",
+        "status": "PASS (Non-Inferior)"
+      }
+    ],
+    "clustering_se_audit": [
+      {
+        "metric": "Legit False-Decline Rate (%)",
+        "naive_txn_level_se": 0.04431,
+        "cluster_delta_method_se": 0.05934,
+        "se_inflation_factor": 1.34
+      },
+      {
+        "metric": "Fraud Chargeback Rate (bps)",
+        "naive_txn_level_se": 2.211,
+        "cluster_delta_method_se": 4.961,
+        "se_inflation_factor": 2.24
+      }
+    ]
+  },
+  "criteo_14m_real_track": {
+    "n_total_users": 13979592,
+    "max_abs_smd_all_features": 0.04884,
+    "balanced_covariates_used": [
+      "f0",
+      "f2",
+      "f4",
+      "f11"
+    ],
+    "max_abs_smd_balanced": 0.00797,
+    "srm_clean": {
+      "n_control": 2096937,
+      "n_treatment": 11882655,
+      "expected_treatment_share": 0.85,
+      "observed_treatment_share": 0.8500001287591226,
+      "chi2_stat": 1.817775848947767e-06,
+      "p_value": 0.9989242531217909,
+      "srm_detected": false
+    },
+    "srm_injected_1pct_drop": {
+      "n_control": 2075967,
+      "n_treatment": 11882655,
+      "expected_treatment_share": 0.85,
+      "observed_treatment_share": 0.8512770816488906,
+      "chi2_stat": 178.55404390289112,
+      "p_value": 1.0026239771683559e-40,
+      "srm_detected": true
+    },
+    "itt": [
+      {
+        "metric": "visit",
+        "n_total_users": 13979592,
+        "control_rate_pct": 3.8201,
+        "treatment_rate_pct": 4.8543,
+        "abs_lift_pp": 1.0342,
+        "rel_lift_pct": 27.07,
+        "se_pp": 0.01463,
+        "z_stat": 70.69,
+        "p_value": 0.0
+      },
+      {
+        "metric": "conversion",
+        "n_total_users": 13979592,
+        "control_rate_pct": 0.1938,
+        "treatment_rate_pct": 0.3089,
+        "abs_lift_pp": 0.1152,
+        "rel_lift_pct": 59.45,
+        "se_pp": 0.00344,
+        "z_stat": 33.51,
+        "p_value": 3.194807477045932e-246
+      }
+    ],
+    "cuped": [
+      {
+        "metric": "visit",
+        "estimator": "Unadjusted_Difference_in_Means",
+        "ate_pp": 1.0212,
+        "se_pp": 0.08662,
+        "variance_reduction_pct": 0.0,
+        "sample_needed_for_5pct_rel_mde": 380847
+      },
+      {
+        "metric": "visit",
+        "estimator": "Linear_CUPED_Balanced_Covariates",
+        "ate_pp": 0.9101,
+        "se_pp": 0.08259,
+        "variance_reduction_pct": 9.1,
+        "sample_needed_for_5pct_rel_mde": 346195
+      },
+      {
+        "metric": "visit",
+        "estimator": "ML_CUPAC_Balanced_CrossFit_GBDT",
+        "ate_pp": 0.667,
+        "se_pp": 0.07566,
+        "variance_reduction_pct": 23.7,
+        "sample_needed_for_5pct_rel_mde": 290568
+      },
+      {
+        "metric": "conversion",
+        "estimator": "Unadjusted_Difference_in_Means",
+        "ate_pp": 0.0928,
+        "se_pp": 0.02092,
+        "variance_reduction_pct": 0.0,
+        "sample_needed_for_5pct_rel_mde": 8169611
+      },
+      {
+        "metric": "conversion",
+        "estimator": "Linear_CUPED_Balanced_Covariates",
+        "ate_pp": 0.0717,
+        "se_pp": 0.0195,
+        "variance_reduction_pct": 13.11,
+        "sample_needed_for_5pct_rel_mde": 7098252
+      },
+      {
+        "metric": "conversion",
+        "estimator": "ML_CUPAC_Balanced_CrossFit_GBDT",
+        "ate_pp": 0.0881,
+        "se_pp": 0.02014,
+        "variance_reduction_pct": 7.37,
+        "sample_needed_for_5pct_rel_mde": 7567460
+      }
+    ],
+    "peeking": [
+      {
+        "testing_method": "Fixed_Horizon_Single_Readout",
+        "looks_per_experiment": 1,
+        "target_alpha_pct": 5.0,
+        "empirical_false_positive_rate_pct": 4.86,
+        "safe_for_continuous_peeking": "No (single look only)"
+      },
+      {
+        "testing_method": "Naive_Daily_Peeking_Unadjusted",
+        "looks_per_experiment": 20,
+        "target_alpha_pct": 5.0,
+        "empirical_false_positive_rate_pct": 25.14,
+        "safe_for_continuous_peeking": "No (severe Type I inflation)"
+      },
+      {
+        "testing_method": "OBrien_Fleming_Group_Sequential",
+        "looks_per_experiment": 20,
+        "target_alpha_pct": 5.0,
+        "empirical_false_positive_rate_pct": 6.29,
+        "safe_for_continuous_peeking": "Yes (planned checkpoints)"
+      },
+      {
+        "testing_method": "Always_Valid_mSPRT_Sequential",
+        "looks_per_experiment": 20,
+        "target_alpha_pct": 5.0,
+        "empirical_false_positive_rate_pct": 0.29,
+        "safe_for_continuous_peeking": "Yes (any stopping time)"
+      }
+    ],
+    "uplift_deciles": [
+      {
+        "uplift_decile": 1,
+        "n_users": 20000,
+        "control_visit_pct": 20.168,
+        "treatment_visit_pct": 25.175,
+        "observed_lift_pp": 5.007,
+        "se_pp": 0.835
+      },
+      {
+        "uplift_decile": 2,
+        "n_users": 20000,
+        "control_visit_pct": 6.05,
+        "treatment_visit_pct": 7.158,
+        "observed_lift_pp": 1.108,
+        "se_pp": 0.482
+      },
+      {
+        "uplift_decile": 3,
+        "n_users": 20000,
+        "control_visit_pct": 0.992,
+        "treatment_visit_pct": 1.502,
+        "observed_lift_pp": 0.51,
+        "se_pp": 0.203
+      },
+      {
+        "uplift_decile": 4,
+        "n_users": 20000,
+        "control_visit_pct": 0.404,
+        "treatment_visit_pct": 0.518,
+        "observed_lift_pp": 0.114,
+        "se_pp": 0.125
+      },
+      {
+        "uplift_decile": 5,
+        "n_users": 20000,
+        "control_visit_pct": 0.067,
+        "treatment_visit_pct": 0.129,
+        "observed_lift_pp": 0.062,
+        "se_pp": 0.055
+      },
+      {
+        "uplift_decile": 6,
+        "n_users": 20000,
+        "control_visit_pct": 0.228,
+        "treatment_visit_pct": 0.266,
+        "observed_lift_pp": 0.037,
+        "se_pp": 0.095
+      },
+      {
+        "uplift_decile": 7,
+        "n_users": 20000,
+        "control_visit_pct": 0.296,
+        "treatment_visit_pct": 0.348,
+        "observed_lift_pp": 0.052,
+        "se_pp": 0.108
+      },
+      {
+        "uplift_decile": 8,
+        "n_users": 20000,
+        "control_visit_pct": 0.201,
+        "treatment_visit_pct": 0.206,
+        "observed_lift_pp": 0.005,
+        "se_pp": 0.089
+      },
+      {
+        "uplift_decile": 9,
+        "n_users": 20000,
+        "control_visit_pct": 1.695,
+        "treatment_visit_pct": 1.471,
+        "observed_lift_pp": -0.224,
+        "se_pp": 0.253
+      },
+      {
+        "uplift_decile": 10,
+        "n_users": 20000,
+        "control_visit_pct": 10.16,
+        "treatment_visit_pct": 10.794,
+        "observed_lift_pp": 0.634,
+        "se_pp": 0.591
+      }
+    ]
+  }
+}

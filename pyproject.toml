@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exp-lab"
+version = "0.1.0"
+description = "Risk and Product Experimentation Lab: 14M-row A/B Testing, SRM, CUPED, Sequential Testing, Uplift and Guardrail Metrics"
+requires-python = ">=3.9"
+dependencies = [
+    "duckdb>=1.0.0",
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.4.0",
+    "matplotlib>=3.8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,4 @@
+metric_role,metric_name,control_value,treatment_value,lift,se_cluster_delta,ci_95_low,ci_95_high,p_value,guardrail_limit,status
+Primary OEC,"Net Margin ($ per 1,000 Txns)",1281.67,1570.5,288.83,59.14,172.92,404.74,0.0,> $0.00 (p < 0.05),PASS (Win)
+Guardrail 1,Legit False-Decline Rate (%),2.772,1.7186,-1.0534,0.0593,-1.1697,-0.937,0.0,CI high <= +0.10 pp,PASS (Improved)
+Guardrail 2,Fraud Chargeback Rate (bps),63.71,47.46,-16.24,4.96,-25.97,-6.52,0.00106,CI high <= +2.0 bps,PASS (Non-Inferior)

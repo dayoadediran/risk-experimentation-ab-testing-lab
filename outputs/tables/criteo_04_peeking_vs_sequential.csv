@@ -1,0 +1,5 @@
+testing_method,looks_per_experiment,target_alpha_pct,empirical_false_positive_rate_pct,safe_for_continuous_peeking
+Fixed_Horizon_Single_Readout,1,5.0,4.86,No (single look only)
+Naive_Daily_Peeking_Unadjusted,20,5.0,25.14,No (severe Type I inflation)
+OBrien_Fleming_Group_Sequential,20,5.0,6.29,Yes (planned checkpoints)
+Always_Valid_mSPRT_Sequential,20,5.0,0.29,Yes (any stopping time)

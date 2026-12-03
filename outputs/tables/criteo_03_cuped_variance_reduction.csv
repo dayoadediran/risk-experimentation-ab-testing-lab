@@ -1,0 +1,7 @@
+metric,estimator,ate_pp,se_pp,variance_reduction_pct,sample_needed_for_5pct_rel_mde
+visit,Unadjusted_Difference_in_Means,1.0212,0.08662,0.0,380847
+visit,Linear_CUPED_Balanced_Covariates,0.9101,0.08259,9.1,346195
+visit,ML_CUPAC_Balanced_CrossFit_GBDT,0.667,0.07566,23.7,290568
+conversion,Unadjusted_Difference_in_Means,0.0928,0.02092,0.0,8169611
+conversion,Linear_CUPED_Balanced_Covariates,0.0717,0.0195,13.11,7098252
+conversion,ML_CUPAC_Balanced_CrossFit_GBDT,0.0881,0.02014,7.37,7567460
